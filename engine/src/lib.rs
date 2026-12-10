@@ -1,14 +1,55 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+pub struct Player {
+    pub name: String,
+    pub position: String,
+    pub rating: f64,
+}
+
+pub fn describe(player: Player) -> String {
+    format!(
+        "{} ({}) - {:.1}",
+        player.name, player.position, player.rating
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    fn player_with_rating(rating: f64) -> Player {
+        Player {
+            name: "Lamine".to_string(),
+            position: "RW".to_string(),
+            rating,
+        }
+    }
+
     #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
+    fn describe_formats_name_position_rating() {
+        let lamine_yamal = player_with_rating(8.4);
+        assert_eq!(describe(lamine_yamal), "Lamine (RW) - 8.4");
+    }
+
+    #[test]
+    fn describe_whole_num_rating() {
+        let lamine_yamal = player_with_rating(8.0);
+        assert_eq!(describe(lamine_yamal), "Lamine (RW) - 8.0");
+    }
+
+    #[test]
+    fn describe_two_decimal_round_up() {
+        let lamine_yamal = player_with_rating(8.05);
+        assert_eq!(describe(lamine_yamal), "Lamine (RW) - 8.1");
+    }
+
+    #[test]
+    fn describe_two_decimal_round_down() {
+        let lamine_yamal = player_with_rating(8.04);
+        assert_eq!(describe(lamine_yamal), "Lamine (RW) - 8.0");
+    }
+
+    #[test]
+    fn describe_binary_float_rounds_8_35_down() {
+        let lamine_yamal = player_with_rating(8.35);
+        assert_eq!(describe(lamine_yamal), "Lamine (RW) - 8.3");
     }
 }
