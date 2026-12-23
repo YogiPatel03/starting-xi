@@ -1,1 +1,2 @@
 pytest==9.2.0
+statsbombpy==1.22.0
